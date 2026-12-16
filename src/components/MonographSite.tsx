@@ -9,7 +9,7 @@ import {
 } from "@/data/monograph";
 
 export function MonographSite() {
-  const [openEntryId, setOpenEntryId] = useState<string>("shark-tank");
+  const [openEntryId, setOpenEntryId] = useState<string>("humanity-capital");
   const [quoteIdx, setQuoteIdx] = useState<number>(0);
 
   const activeQuote = VERBATIM_QUOTES[quoteIdx] ?? VERBATIM_QUOTES[0];
@@ -53,7 +53,7 @@ export function MonographSite() {
             <div className="flex flex-col justify-between lg:col-span-6 lg:min-h-[600px] lg:py-4">
               <div>
                 <p className="text-[13px] font-normal tracking-[0.01em] text-[#6b6b68]">
-                  London · Dubai · Riyadh · Karachi
+                  London · Abu Dhabi · New York · Karachi
                 </p>
 
                 <h1 className="mt-7 font-display text-[64px] leading-[0.94] tracking-[-0.02em] text-[#111111] sm:text-[82px] lg:text-[96px]">
@@ -64,9 +64,9 @@ export function MonographSite() {
 
                 <p className="mt-9 max-w-[460px] text-[17px] font-light leading-[1.68] text-[#3a3a38]">
                   UK-trained barrister, three-time exited entrepreneur, and venture
-                  capital leader. Creator of Haute Élan and London Modest Fashion Week;
-                  Head of Ventures, Partner at FLYFWD Ventures, and founding investor on
-                  Shark Tank Pakistan.
+                  capital leader. Founder of Humanity Capital, creator of Haute Élan
+                  and London Modest Fashion Week, and founding investor on Shark
+                  Tank Pakistan.
                 </p>
               </div>
 
@@ -209,14 +209,18 @@ export function MonographSite() {
 
                 <p>
                   Returning to institutional capital and venture creation across
-                  MENA and South Asia, she co-founded{" "}
+                  MENA, Europe, and North America, she co-founded{" "}
                   <strong className="font-medium text-[#111111]">
                     FLYFWD Ventures
                   </strong>{" "}
-                  (operating across London, Dubai, and Singapore), led a
-                  venture-building mandate within Saudi Arabia’s Public Investment
-                  Fund ecosystem (BIAC), and serves as Head of Ventures at PwC
-                  (featured at LEAP 2025). In 2024, she joined{" "}
+                  (London, Dubai, and Singapore), led venture-building mandates
+                  across Saudi Arabia’s Public Investment Fund ecosystem (BIAC) and
+                  as Head of Ventures at PwC Middle East, and founded{" "}
+                  <strong className="font-medium text-[#111111]">
+                    Humanity Capital
+                  </strong>{" "}
+                  (evolving from Vitality Capital) with offices in New York, Abu
+                  Dhabi, and London. In 2024, she joined{" "}
                   <strong className="font-medium text-[#111111]">
                     Shark Tank Pakistan
                   </strong>{" "}
@@ -453,13 +457,18 @@ export function MonographSite() {
               </h2>
               <p className="mt-4 max-w-sm text-[15px] font-light leading-[1.7] text-[#595956]">
                 For keynote invitations, board advisory, media requests, or
-                founder correspondence via FLYFWD Ventures.
+                correspondence via Humanity Capital.
               </p>
             </div>
 
             <div className="lg:col-span-6 lg:col-start-7">
               <div className="divide-y divide-[#e2e2dd] border-t border-[#e2e2dd]">
                 {[
+                  {
+                    label: "Humanity Capital",
+                    detail: "humanitycapital.us",
+                    href: "https://humanitycapital.us",
+                  },
                   {
                     label: "LinkedIn",
                     detail: "linkedin.com/in/romannadada",
@@ -469,11 +478,6 @@ export function MonographSite() {
                     label: "LEAP Speaker Directory",
                     detail: "onegiantleap.com/speakers/romanna-dada",
                     href: "https://onegiantleap.com/speakers/romanna-dada",
-                  },
-                  {
-                    label: "FLYFWD Ventures Ltd",
-                    detail: "UK Companies House · Company No. 12691473",
-                    href: "https://find-and-update.company-information.service.gov.uk/company/12691473/persons-with-significant-control",
                   },
                 ].map((link) => (
                   <a
@@ -498,7 +502,7 @@ export function MonographSite() {
 
           <div className="mt-20 flex flex-col justify-between gap-3 border-t border-[#e6e6e2] pt-8 text-[12px] text-[#7a7a76] sm:flex-row sm:items-center">
             <span>Romanna Dada</span>
-            <span>London · Dubai · Riyadh · Karachi</span>
+            <span>London · Abu Dhabi · New York · Karachi</span>
           </div>
         </div>
       </footer>

@@ -33,6 +33,15 @@ export const PRESS_MASTHEADS = [
 
 export const CAREER_LEDGER: CareerEntry[] = [
   {
+    id: "humanity-capital",
+    period: "Present",
+    organization: "Humanity Capital",
+    role: "Founder & Managing Partner",
+    location: "New York · Abu Dhabi · London",
+    summary:
+      "Growth equity and longevity-focused investment firm (evolving from Vitality Capital) backing category-defining companies reshaping health and human potential across New York, Abu Dhabi (ADGM), and London.",
+  },
+  {
     id: "shark-tank",
     period: "2024 — Present",
     organization: "Shark Tank Pakistan",
@@ -43,16 +52,16 @@ export const CAREER_LEDGER: CareerEntry[] = [
   },
   {
     id: "pwc-ventures",
-    period: "Present",
+    period: "2023 — 2025",
     organization: "PwC & Sovereign Venture Building",
     role: "Head of Ventures",
     location: "Riyadh · MENA",
     summary:
-      "Institutional venture leadership across the Gulf—featured at LEAP 2025 as Head of Ventures, PwC, following executive leadership of a venture-building initiative within Saudi Arabia’s Public Investment Fund (BIAC) ecosystem.",
+      "Institutional venture leadership across the Gulf—featured at LEAP 2025 as Head of Ventures, PwC Middle East, following executive leadership of a venture-building initiative within Saudi Arabia’s Public Investment Fund (BIAC) ecosystem.",
   },
   {
     id: "flyfwd",
-    period: "2020 — Present",
+    period: "2020 — 2024",
     organization: "FLYFWD Ventures",
     role: "Founding Partner",
     location: "London · Dubai · Singapore",

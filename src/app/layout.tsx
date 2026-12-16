@@ -20,11 +20,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Romanna Dada",
   description:
-    "Romanna Dada — UK-trained barrister, three-time exited entrepreneur, founder of Haute Élan and London Modest Fashion Week, Head of Ventures, Partner at Flyfwd Ventures, and Shark Tank Pakistan investor.",
+    "Romanna Dada — UK-trained barrister, three-time exited entrepreneur, founder of Humanity Capital, creator of Haute Élan and London Modest Fashion Week, and Shark Tank Pakistan investor.",
   openGraph: {
     title: "Romanna Dada",
     description:
-      "Entrepreneur, venture investor, and UK-trained barrister across London, Dubai, Riyadh, and Karachi.",
+      "Entrepreneur, venture investor, and UK-trained barrister across London, Abu Dhabi, New York, and Karachi.",
     type: "website",
   },
 };
