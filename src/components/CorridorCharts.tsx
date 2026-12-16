@@ -390,9 +390,9 @@ export function PositioningScatterPlot({
         />
         <text
           x={toX(240)}
-          y={toY(92) + 12}
+          y={toY(92) - 8}
           textAnchor="middle"
-          className="fill-[#8d6b42] font-mono text-[8.5px] uppercase tracking-widest"
+          className="fill-[#8d6b42] font-mono text-[8.5px] font-medium uppercase tracking-widest"
         >
           HIGH-MARGIN MODEST LUXURY WHITE SPACE
         </text>
@@ -500,8 +500,8 @@ export function PositioningScatterPlot({
           const labelText = `${(brandName || "YOUR BRAND").toUpperCase()} ($${retailPriceUsd})`;
           const pillW = Math.max(108, labelText.length * 6.4 + 16);
           const clampedPillX = Math.min(w - padR - pillW / 2, Math.max(padL + pillW / 2, brandX));
-          const placeLabelAbove = brandY > 64;
-          const pillY = placeLabelAbove ? brandY - 30 : brandY + 13;
+          const placeLabelAbove = brandY > 74;
+          const pillY = placeLabelAbove ? brandY - 27 : brandY + 13;
           return (
             <g>
               <circle cx={brandX} cy={brandY} r={14} fill="rgba(17,94,60,0.16)" />
