@@ -1,6 +1,6 @@
 import React from "react";
-import { RomannaProfileClient } from "@/components/RomannaProfileClient";
+import { ExpansionEngineOS } from "@/components/ExpansionEngineOS";
 
 export default function HomePage() {
-  return <RomannaProfileClient />;
+  return <ExpansionEngineOS />;
 }

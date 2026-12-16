@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
-import { DM_Mono, Outfit, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
 });
 
-const outfit = Outfit({
-  weight: ["300", "400", "500", "600"],
+const jakarta = Plus_Jakarta_Sans({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-jakarta",
 });
 
-const dmMono = DM_Mono({
-  weight: ["400", "500"],
+const ibmMono = IBM_Plex_Mono({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-dm-mono",
+  variable: "--font-ibm-mono",
 });
 
 export const metadata: Metadata = {
-  title: "ROMANNA DADA — Global Investor, Exited Founder & Barrister",
+  title: "ATELIER CORRIDOR OS — Global Modest Luxury & D2C Expansion Engine | Romanna Dada",
   description:
-    "London, Dubai, Kuala Lumpur, Karachi. UK-trained barrister, ex-Morgan Stanley banker, exited founder of Haute Élan (2018), GP at Flyfwd Ventures, Forbes-featured investor & Shark Tank Pakistan founding Shark.",
+    "Live cross-border luxury & frontier D2C expansion engine for London (GBP), Dubai (AED), Riyadh (SAR), and Kuala Lumpur (MYR). Real-time FX, UK DCTS tariff modeling, competitive positioning, and legal governance.",
 };
 
 export default function RootLayout({
@@ -33,9 +33,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${outfit.variable} ${dmMono.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${ibmMono.variable}`}
     >
-      <body className="font-sans antialiased selection:bg-[#c8a97e] selection:text-[#0e090b]">
+      <body className="font-sans antialiased selection:bg-[#140f12] selection:text-[#f7f4ee]">
         {children}
       </body>
     </html>
