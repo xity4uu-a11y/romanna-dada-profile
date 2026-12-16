@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 }
 
@@ -11,7 +11,8 @@ html {
 }
 
 body {
-  background-color: #fdfbf8;
-  color: #1d1517;
+  background-color: #0e090b;
+  color: #faf6f0;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }

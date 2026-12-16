@@ -5,96 +5,136 @@ import {
   ArrowUpRight,
   Award,
   Check,
-  Compass,
   Copy,
   Globe2,
   Linkedin,
+  Play,
+  Quote,
   Scale,
 } from "lucide-react";
 
-const CORRIDORS = [
+interface ClipItem {
+  id: string;
+  outlet: string;
+  label: string;
+  title: string;
+  quote: string;
+}
+
+const CLIPS: ClipItem[] = [
   {
-    id: "london",
-    city: "London",
-    region: "United Kingdom",
-    role: "Law, Banking & Modest Couture Origins",
-    detail:
-      "Trained as a barrister in the United Kingdom before stepping into investment banking and private capital at Morgan Stanley and QIB (UK). Later launched Haute Élan and London Modest Fashion Week from London, placing modest luxury designers on an international retail stage.",
-    institutions: ["UK Bar Training", "Morgan Stanley", "QIB (UK)", "London Modest Fashion Week"],
+    id: "D1icFFaMKsU",
+    outlet: "myco · Shark Stories",
+    label: "Feature Film",
+    title: "Romanna Dada — From Barrister & Morgan Stanley to Global Investor",
+    quote:
+      "Over two decades spanning the UK Bar, investment banking, fashion-tech exits, and frontier venture investing.",
   },
   {
-    id: "mena",
-    city: "Dubai & Riyadh",
-    region: "GCC & MENA",
-    role: "Venture Capital & Sovereign Innovation",
-    detail:
-      "Led venture initiatives and regional advisory across the Middle East—including corporate finance experience with Abu Dhabi Commercial Bank and Qatar Venture Capital, venture leadership with PwC Middle East, and startup ecosystem work spanning Saudi Arabia and MITEF Pan Arab.",
-    institutions: ["PwC Middle East Ventures", "ADCB & Qatar Venture Capital", "MITEF Pan Arab / KSA", "Flyfwd Ventures"],
+    id: "SdoqHxC4ZDg",
+    outlet: "Extreme Entrepreneurship",
+    label: "Verbatim Thesis",
+    title: 'Shark Tank Pakistan’s Romanna Dada: "Extreme Entrepreneurs = Gold Dust"',
+    quote:
+      "“Extreme entrepreneurs are for me like gold dust. If you can struggle and survive there, you can struggle and survive anywhere.”",
   },
   {
-    id: "sea",
-    city: "Kuala Lumpur & Jakarta",
-    region: "Southeast Asia",
-    role: "2018 Strategic Fashion-Tech Exit",
-    detail:
-      "Scaled Haute Élan into one of the world's recognized luxury modest fashion platforms, culminating in a 2018 strategic acquisition by a coalition involving members of the Malaysian Royal Family and leading Indonesian modest fashion e-commerce platform HIJUP.",
-    institutions: ["Haute Élan Acquisition (2018)", "HIJUP Indonesia", "Malaysian Royal Coalition", "Singapore Scale Corridor"],
-  },
-  {
-    id: "pakistan",
-    city: "Karachi & Islamabad",
-    region: "Pakistan",
-    role: "Shark Tank Pakistan & Cross-Border Capital",
-    detail:
-      "Joined the founding investor panel on Season 1 of Shark Tank Pakistan (Green Entertainment), bringing institutional governance, international branding standards, and cross-border scaling discipline to early-stage Pakistani consumer, fashion, and technology founders.",
-    institutions: ["Shark Tank Pakistan (Season 1)", "Consumer & D2C Backing", "Cross-Border Scaling", "Founder Advisory"],
+    id: "RZXgKUSSSXU",
+    outlet: "myco · Shark Tank Pakistan",
+    label: "In The Tank",
+    title: "Evaluating Cross-Border Brands & Global Ambition on Shark Tank Pakistan",
+    quote:
+      "“No one can do anything to stop you getting a message out. You can penetrate any market in the world from wherever you are.”",
   },
 ];
 
-const TRACK_RECORD = [
+const PASSPORT_CITIES = [
   {
-    period: "Foundation",
-    title: "UK Barrister & Investment Banking",
-    summary:
-      "Combined legal training at the UK Bar with institutional finance at Morgan Stanley, Abu Dhabi Commercial Bank, QIB (UK), and Qatar Venture Capital—advising and managing real estate and hospitality allocations for ultra-high-net-worth families.",
+    id: "london",
+    code: "LHR · UK",
+    city: "London",
+    era: "Law, Banking & Couture",
+    x: 22,
+    y: 30,
+    headline: "UK Bar, Morgan Stanley & London Modest Fashion Week",
+    story:
+      "Trained as a barrister in the United Kingdom before stepping into investment banking at Morgan Stanley and QIB (UK). Later launched Haute Élan and London Modest Fashion Week from London—challenging mainstream high-street houses like Zara, COS, and Mango on speed and global aesthetic.",
+    tags: ["UK Barrister", "Morgan Stanley", "QIB (UK)", "London Modest Fashion Week"],
   },
   {
-    period: "Operating Exit · 2018",
-    title: "Haute Élan & London Modest Fashion Week",
-    summary:
-      "Built Haute Élan from concept into a global modest luxury marketplace and inaugurated London Modest Fashion Week. Completed a landmark strategic exit in 2018 to HIJUP and members of the Malaysian Royal Family.",
+    id: "gulf",
+    code: "DXB / RUH · GCC",
+    city: "Dubai & Riyadh",
+    era: "Sovereign & MENA Venture",
+    x: 49,
+    y: 48,
+    headline: "Regional Capital, PwC Middle East & Saudi Ecosystems",
+    story:
+      "Operated across regional financial institutions including Abu Dhabi Commercial Bank and Qatar Venture Capital, managing hospitality and real estate portfolios for UHNW families—later leading venture initiatives across PwC Middle East, Saudi Arabia, and MITEF Pan Arab.",
+    tags: ["PwC Middle East Ventures", "ADCB & Qatar VC", "MITEF Saudi / Pan Arab", "UHNW Advisory"],
   },
   {
-    period: "Venture Capital",
-    title: "Flyfwd Ventures & Regional Advisory",
-    summary:
-      "Serves as General Partner at Flyfwd Ventures, advising and investing in seed-to-scale technology and consumer companies across London, Dubai, and Singapore while partnering with regional sovereign and corporate innovation mandates.",
+    id: "pakistan",
+    code: "KHI · PK",
+    city: "Karachi",
+    era: "Frontier Grit & Television",
+    x: 64,
+    y: 44,
+    headline: "Shark Tank Pakistan — Backing 'Gold Dust' Founders",
+    story:
+      "Joined the founding investor panel on Season 1 of Shark Tank Pakistan (Green Entertainment & myco), hunting for resilient founders forged in hard markets who can scale consumer, luxury, and tech exports worldwide.",
+    tags: ["Shark Tank Pakistan", "Extreme Entrepreneurs", "Global Export Brands", "Founder Governance"],
   },
   {
-    period: "2024 – Present",
-    title: "Shark Tank Pakistan — Founding Shark",
-    summary:
-      "Brought global retail, venture, and legal discipline to national television on Season 1 of Shark Tank Pakistan, evaluating emerging consumer brands and tech-enabled businesses built out of Pakistan.",
+    id: "sea",
+    code: "KUL / SIN · SEA",
+    city: "Kuala Lumpur & Singapore",
+    era: "2018 Exit & Scale Corridor",
+    x: 82,
+    y: 66,
+    headline: "2018 Haute Élan Acquisition & Flyfwd Ventures",
+    story:
+      "Completed the 2018 strategic exit of Haute Élan to Indonesian modest fashion leader HIJUP and members of the Malaysian Royal Family. Today serves as General Partner at Flyfwd Ventures bridging London, Dubai, and Singapore.",
+    tags: ["2018 Strategic Exit", "HIJUP & Malaysian Royals", "Flyfwd Ventures GP", "Asia Scale Hub"],
+  },
+];
+
+const PRESS_QUOTES = [
+  {
+    source: "Extreme Entrepreneurship",
+    quote:
+      "Extreme entrepreneurs are for me like gold dust. Because you're in a market where it's super tough—if you can struggle and survive there, you can struggle and survive anywhere.",
+  },
+  {
+    source: "Extreme Entrepreneurship",
+    quote:
+      "With this new globalized world and access to the internet, really no one can do anything to stop you getting a message out. You can penetrate any market in the world from wherever you are.",
+  },
+  {
+    source: "Arabian Business · On Haute Élan",
+    quote:
+      "To accelerate our growth we need to compete with the mainstream market—Zara, COS, Mango and Jigsaw all produce modest daywear. To compete, we need to be faster.",
   },
 ];
 
 export function RomannaProfileClient() {
-  const [activeCorridor, setActiveCorridor] = useState(CORRIDORS[0].id);
-  const [pitchTopic, setPitchTopic] = useState("Consumer / Fashion Venture");
-  const [founderName, setFounderName] = useState("");
-  const [companyName, setCompanyName] = useState("");
-  const [note, setNote] = useState("");
+  const [activeClip, setActiveClip] = useState<ClipItem>(CLIPS[0]);
+  const [playing, setPlaying] = useState(false);
+  const [activeCity, setActiveCity] = useState(PASSPORT_CITIES[0]);
+
+  const [selectedLens, setSelectedLens] = useState("Global Consumer & Modest Luxury");
+  const [senderName, setSenderName] = useState("");
+  const [brandName, setBrandName] = useState("");
+  const [pitchNote, setPitchNote] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const corridor = CORRIDORS.find((c) => c.id === activeCorridor) ?? CORRIDORS[0];
+  const linkedinNote = `Dear Romanna,\n\nI loved your perspective on "extreme entrepreneurs" penetrating global markets from tough ecosystems. Reaching out regarding ${selectedLens} (${brandName || "our brand"}):\n\n${
+    pitchNote || "[2 sharp lines on traction, export edge, and why your cross-border lens matters]"
+  }\n\nWarm regards,\n${senderName || "[Your Name]"}`;
 
-  const draftText = `Dear Romanna,\n\nI am writing regarding ${pitchTopic} (${companyName || "our venture"}).\n\n${
-    note || "Brief overview of what we are building, current traction, and how your cross-border retail & venture perspective aligns."
-  }\n\nWarm regards,\n${founderName || "[Your Name]"}`;
-
-  const handleCopyNote = async () => {
+  const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(draftText);
+      await navigator.clipboard.writeText(linkedinNote);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -103,168 +143,329 @@ export function RomannaProfileClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fdfbf8] text-[#1d1517]">
-      {/* Minimal Mayfair Header */}
-      <header className="sticky top-0 z-40 border-b border-[#e8e1d8] bg-[#fdfbf8]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="font-serif text-2xl font-medium tracking-[0.06em] text-[#1d1517]">
+    <div className="min-h-screen bg-[#0e090b] text-[#faf6f0]">
+      {/* Couture Issue Masthead */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0e090b]/92 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+          <a href="#top" className="flex items-baseline gap-3">
+            <span className="font-serif text-xl tracking-[0.14em] text-[#faf6f0] sm:text-2xl">
               ROMANNA DADA
+            </span>
+            <span className="hidden font-mono text-[9px] uppercase tracking-[0.22em] text-[#c8a97e] md:inline">
+              LHR · DXB · KUL · KHI
             </span>
           </a>
 
-          <nav className="hidden items-center gap-8 text-[11px] font-medium uppercase tracking-[0.18em] text-[#5e5255] md:flex">
-            <a href="#record" className="transition-colors hover:text-[#1d1517]">
-              Track Record
+          <nav className="hidden items-center gap-8 font-mono text-[10px] uppercase tracking-[0.2em] text-[#bfb4b8] md:flex">
+            <a href="#words" className="transition-colors hover:text-[#c8a97e]">
+              In Her Words
             </a>
-            <a href="#exit" className="transition-colors hover:text-[#1d1517]">
-              Haute Élan
+            <a href="#dossier" className="transition-colors hover:text-[#c8a97e]">
+              2018 Exit
             </a>
-            <a href="#corridors" className="transition-colors hover:text-[#1d1517]">
-              Global Corridors
+            <a href="#passport" className="transition-colors hover:text-[#c8a97e]">
+              Global Passport
             </a>
             <a
-              href="#connect"
-              className="border border-[#1d1517] px-4 py-2 text-[#1d1517] transition-colors hover:bg-[#1d1517] hover:text-[#fdfbf8]"
+              href="#salon"
+              className="border border-[#c8a97e] px-4 py-2 text-[#c8a97e] transition-colors hover:bg-[#c8a97e] hover:text-[#0e090b]"
             >
-              Connect
+              Advisory Salon
             </a>
           </nav>
         </div>
       </header>
 
-      {/* Split Editorial Cover */}
-      <section id="top" className="border-b border-[#e8e1d8]">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#9b7d54]">
-              London · Dubai · Riyadh · Karachi
-            </p>
-            <h1 className="mt-5 font-serif text-5xl font-normal leading-[1.03] tracking-tight text-[#1d1517] sm:text-6xl lg:text-[68px]">
-              Romanna Dada
-            </h1>
-            <p className="mt-3 font-serif text-xl italic text-[#7a6354] sm:text-2xl">
-              Barrister · Investment Banker · Exited Founder · General Partner
-            </p>
+      {/* VOGUE-ISSUE FULL-DRAMA EDITORIAL COVER */}
+      <section id="top" className="relative overflow-hidden border-b border-white/10">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30"
+          style={{
+            background:
+              "radial-gradient(circle at 78% 28%, rgba(200,169,126,0.22), transparent 52%), radial-gradient(circle at 18% 82%, rgba(92,29,46,0.45), transparent 50%)",
+          }}
+        />
 
-            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[#4f4346]">
-              UK-trained barrister and former{" "}
-              <strong className="font-medium text-[#1d1517]">Morgan Stanley</strong> banker who
-              founded and exited{" "}
-              <strong className="font-medium text-[#1d1517]">Haute Élan</strong> (acquired 2018 by
-              HIJUP &amp; Malaysian royal investors). Today she backs global consumer and tech
-              founders as General Partner at{" "}
-              <strong className="font-medium text-[#1d1517]">Flyfwd Ventures</strong> and founding
-              investor on <strong className="font-medium text-[#1d1517]">Shark Tank Pakistan</strong>.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="https://www.linkedin.com/in/romannadada"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-[#1d1517] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#fdfbf8] transition-opacity hover:opacity-90"
-              >
-                <Linkedin className="h-3.5 w-3.5" />
-                Connect on LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="#exit"
-                className="inline-flex items-center gap-2 border border-[#1d1517]/25 bg-white px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#1d1517] hover:border-[#1d1517]"
-              >
-                2018 Exit Case Study
-              </a>
-            </div>
-
-            {/* Quiet Press & Institutional Strip */}
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#e8e1d8] pt-6">
-              <div>
-                <p className="font-serif text-3xl text-[#1d1517]">2018</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a6b6e]">
-                  Haute Élan Exit
-                </p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl text-[#1d1517]">1,000+</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a6b6e]">
-                  Press Features · Forbes
-                </p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl text-[#1d1517]">4 Hubs</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a6b6e]">
-                  UK · GCC · SEA · PK
-                </p>
-              </div>
-            </div>
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-16">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#c8a97e]">
+            <span>Barrister · Ex-Morgan Stanley · Exited Founder · General Partner</span>
+            <span className="text-[#a39499]">Forbes Featured · 1,000+ Press Appearances</span>
           </div>
 
-          {/* Right Mayfair Editorial Photograph */}
-          <div className="lg:col-span-6">
-            <div className="mx-auto max-w-md lg:ml-auto lg:mr-0">
-              <div className="border border-[#e4dbd0] bg-white p-3.5 shadow-[0_12px_40px_rgba(29,21,23,0.05)]">
-                <div className="overflow-hidden bg-[#f2ece4]">
-                  <img
-                    src="/images/mayfair-archway.jpg"
-                    alt="Classical Mayfair limestone archway with draped ivory silk and bronze vessel"
-                    className="aspect-[3/4] w-full object-cover"
-                  />
+          <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+            {/* Left Couture Cover Column */}
+            <div className="lg:col-span-7">
+              <h1 className="font-serif text-6xl font-normal leading-[0.94] tracking-tight text-white sm:text-7xl lg:text-[92px]">
+                Romanna
+                <span className="block italic text-[#c8a97e]">Dada</span>
+              </h1>
+
+              {/* Real Verbatim Signature Quote Right In The Hero */}
+              <blockquote className="mt-8 border-l-2 border-[#c8a97e] pl-5">
+                <p className="font-serif text-xl italic leading-relaxed text-[#f0e9df] sm:text-2xl">
+                  &ldquo;Extreme entrepreneurs are for me like gold dust. If you can struggle and
+                  survive there, you can struggle and survive anywhere.&rdquo;
+                </p>
+                <footer className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#c8a97e]">
+                  — Romanna Dada · Extreme Entrepreneurship Interview
+                </footer>
+              </blockquote>
+
+              <p className="mt-7 max-w-xl text-sm leading-relaxed text-[#c9bec2] sm:text-[15px]">
+                Trained at the UK Bar and <strong className="text-white">Morgan Stanley</strong>.
+                Built <strong className="text-white">Haute Élan</strong> and{" "}
+                <strong className="text-white">London Modest Fashion Week</strong>, completing a
+                landmark <strong className="text-white">2018 exit</strong> to HIJUP and members of
+                the Malaysian Royal Family. General Partner at{" "}
+                <strong className="text-white">Flyfwd Ventures</strong> and founding Shark on{" "}
+                <strong className="text-white">Shark Tank Pakistan</strong>.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#words"
+                  onClick={() => setPlaying(true)}
+                  className="inline-flex items-center gap-2.5 bg-[#c8a97e] px-7 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#0e090b] transition-opacity hover:opacity-90"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  Watch Shark Stories
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/romannadada"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 border border-white/25 px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#faf6f0] transition-colors hover:border-[#c8a97e] hover:text-[#c8a97e]"
+                >
+                  <Linkedin className="h-3.5 w-3.5" />
+                  LinkedIn
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right: Layered Editorial Composition (Mayfair Plate + Real Video Preview Inset) */}
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md lg:ml-auto lg:mr-0">
+                <div className="border border-[#c8a97e]/35 bg-[#171013] p-3">
+                  <div className="overflow-hidden">
+                    <img
+                      src="/images/mayfair-archway.jpg"
+                      alt="Mayfair Georgian limestone gallery interior with draped silk and bronze vessel"
+                      className="aspect-[3/4] w-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#b4a6ab]">
+                    <span>London · Dubai · Singapore</span>
+                    <span className="text-[#c8a97e]">Flyfwd Ventures</span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7a6b6e]">
-                  <span>Mayfair · Dubai · Karachi</span>
-                  <span className="text-[#9b7d54]">Private Capital &amp; Retail</span>
-                </div>
+
+                {/* Floating Real Shark Stories Inset Card */}
+                <a
+                  href="#words"
+                  onClick={() => {
+                    setActiveClip(CLIPS[0]);
+                    setPlaying(true);
+                  }}
+                  className="group mt-4 flex items-center gap-3.5 border border-[#c8a97e]/50 bg-[#1a1115]/95 p-3 backdrop-blur-md transition-colors hover:border-[#c8a97e] sm:absolute sm:-bottom-6 sm:-left-10 sm:mt-0 sm:w-72"
+                >
+                  <div className="relative h-14 w-20 shrink-0 overflow-hidden bg-black">
+                    <img
+                      src={`https://i.ytimg.com/vi/${CLIPS[0].id}/mqdefault.jpg`}
+                      alt="Romanna Dada Shark Stories"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/35 text-[#c8a97e]">
+                      <Play className="h-4 w-4 fill-current" />
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#c8a97e]">
+                      Watch · myco
+                    </p>
+                    <p className="mt-0.5 truncate font-serif text-sm text-white">
+                      Shark Stories Feature
+                    </p>
+                  </div>
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* The Haute Élan Case Study (Editorial Deep Feature) */}
-      <section id="exit" className="bg-[#1d1517] py-20 text-[#fdfbf8]">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#c5a87c]">
-                Operating Milestone · 2018 Acquisition
+      {/* IN HER OWN WORDS — REAL PLAYABLE VIDEO REEL & VERBATIM PRESS QUOTES */}
+      <section id="words" className="bg-[#faf6f0] py-20 text-[#1a1215]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#e3d9cc] pb-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8d6b42]">
+                01 · Direct Voice &amp; Press
               </p>
-              <h2 className="mt-3 font-serif text-4xl font-normal leading-tight text-white sm:text-5xl">
-                Building &amp; Exiting Haute Élan
+              <h2 className="mt-2 font-serif text-4xl text-[#1a1215] sm:text-5xl">
+                In Her Own Words
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#cfc6c8]">
-                Before modest luxury became an accepted global retail category, Romanna Dada built
-                Haute Élan into an international digital marketplace connecting independent modest
-                couture houses with buyers across Europe, the Gulf, and Southeast Asia—anchored by
-                London Modest Fashion Week.
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-[#5c4f53]">
+              Real television spotlights and verbatim interviews across Shark Tank Pakistan,
+              Extreme Entrepreneurship, Forbes, and Arabian Business.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Real Cinema Embed */}
+            <div className="lg:col-span-7">
+              <div className="overflow-hidden border border-[#dfd4c6] bg-[#0e090b]">
+                <div className="relative aspect-video w-full">
+                  {playing ? (
+                    <iframe
+                      key={activeClip.id}
+                      src={`https://www.youtube-nocookie.com/embed/${activeClip.id}?autoplay=1&rel=0&modestbranding=1`}
+                      title={activeClip.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="h-full w-full"
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPlaying(true)}
+                      className="group relative h-full w-full text-left"
+                    >
+                      <img
+                        src={`https://i.ytimg.com/vi/${activeClip.id}/hqdefault.jpg`}
+                        alt={activeClip.title}
+                        className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0e090b]/90 via-[#0e090b]/25 to-transparent" />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="flex h-20 w-20 items-center justify-center rounded-full border border-[#c8a97e] bg-[#0e090b]/80 text-[#c8a97e] transition-all group-hover:scale-110 group-hover:bg-[#c8a97e] group-hover:text-[#0e090b]">
+                          <Play className="ml-1 h-7 w-7 fill-current" />
+                        </span>
+                      </div>
+                      <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#c8a97e]">
+                          {activeClip.outlet}
+                        </span>
+                        <h3 className="mt-1.5 font-serif text-2xl leading-snug">
+                          {activeClip.title}
+                        </h3>
+                      </div>
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-[#150e11] px-5 py-4 text-xs text-[#d6cbd0]">
+                  <p className="italic">{activeClip.quote}</p>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${activeClip.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c8a97e] hover:underline"
+                  >
+                    YouTube
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Clip Selector Row */}
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {CLIPS.map((clip) => (
+                  <button
+                    key={clip.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveClip(clip);
+                      setPlaying(true);
+                    }}
+                    className={`border p-3.5 text-left transition-colors ${
+                      clip.id === activeClip.id
+                        ? "border-[#1a1215] bg-[#1a1215] text-white"
+                        : "border-[#dfd4c6] bg-white text-[#1a1215] hover:border-[#1a1215]"
+                    }`}
+                  >
+                    <p
+                      className={`font-mono text-[9px] uppercase tracking-[0.16em] ${
+                        clip.id === activeClip.id ? "text-[#c8a97e]" : "text-[#8d6b42]"
+                      }`}
+                    >
+                      {clip.label}
+                    </p>
+                    <p className="mt-1 line-clamp-2 font-serif text-sm leading-snug">
+                      {clip.title}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Verbatim Press Quotes Column */}
+            <div className="flex flex-col justify-between space-y-4 lg:col-span-5">
+              {PRESS_QUOTES.map((item, idx) => (
+                <figure
+                  key={idx}
+                  className="border border-[#e3d9cc] bg-white p-6"
+                >
+                  <Quote className="h-4 w-4 text-[#c8a97e]" />
+                  <blockquote className="mt-3 font-serif text-lg italic leading-relaxed text-[#1a1215]">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8d6b42]">
+                    {item.source}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* THE HAUTE ÉLAN 2018 EXIT EDITORIAL SPREAD */}
+      <section id="dossier" className="border-y border-white/10 bg-[#140d10] py-20 text-[#faf6f0]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c8a97e]">
+                02 · Landmark Operating Exit
+              </p>
+              <h2 className="mt-2 font-serif text-4xl font-normal text-white sm:text-5xl">
+                Haute Élan &amp; The 2018 Acquisition
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#c9bec2]">
+                Taking an underserved global luxury segment from a London startup into an
+                international modest fashion powerhouse—before executing a cross-border strategic
+                exit to Southeast Asia&apos;s leading modest e-commerce platform and Malaysian
+                royal investors.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
               {[
                 {
-                  step: "01",
-                  title: "Category Creation",
-                  desc: "Established a global e-commerce home for luxury modest fashion alongside London Modest Fashion Week.",
+                  metric: "London",
+                  title: "Category Pioneer",
+                  copy: "Launched Haute Élan alongside London Modest Fashion Week to put luxury modest houses onto global retail rails.",
                 },
                 {
-                  step: "02",
-                  title: "International Press",
-                  desc: "Multiple features in Forbes and over 1,000 international media publications covering the global modest economy.",
+                  metric: "1,000+",
+                  title: "Global Press",
+                  copy: "Multiple Forbes features and over 1,000 international press appearances spotlighting the global modest economy.",
                 },
                 {
-                  step: "03",
-                  title: "2018 Strategic Exit",
-                  desc: "Acquired by a strategic coalition uniting Indonesian platform HIJUP and members of the Malaysian Royal Family.",
+                  metric: "2018",
+                  title: "Strategic Exit",
+                  copy: "Acquired via a joint strategic transaction involving HIJUP Indonesia and members of the Malaysian Royal Family.",
                 },
               ].map((card) => (
                 <div
-                  key={card.step}
-                  className="border border-white/12 bg-white/[0.03] p-6"
+                  key={card.title}
+                  className="border border-[#c8a97e]/25 bg-[#0e090b] p-6"
                 >
-                  <p className="font-mono text-[11px] text-[#c5a87c]">{card.step}</p>
-                  <h3 className="mt-3 font-serif text-2xl text-white">{card.title}</h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#c6bcbf]">{card.desc}</p>
+                  <p className="font-serif text-4xl italic text-[#c8a97e]">{card.metric}</p>
+                  <h3 className="mt-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#b9adb1]">{card.copy}</p>
                 </div>
               ))}
             </div>
@@ -272,128 +473,178 @@ export function RomannaProfileClient() {
         </div>
       </section>
 
-      {/* Interactive Global Corridors */}
-      <section id="corridors" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#e8e1d8] pb-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9b7d54]">
-              Cross-Border Footprint
-            </p>
-            <h2 className="mt-2 font-serif text-4xl text-[#1d1517] sm:text-5xl">
-              Four Markets, One Operating Lens
-            </h2>
+      {/* INTERACTIVE 4-CAPITAL GLOBAL PASSPORT WITH FLIGHT ARCS */}
+      <section id="passport" className="bg-[#faf6f0] py-20 text-[#1a1215]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#e3d9cc] pb-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8d6b42]">
+                03 · Cross-Border Capital Passport
+              </p>
+              <h2 className="mt-2 font-serif text-4xl text-[#1a1215] sm:text-5xl">
+                London → Dubai → Karachi → Kuala Lumpur
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7a6b6e]">
+              <Globe2 className="h-3.5 w-3.5 text-[#8d6b42]" />
+              Select A Capital Stamp
+            </span>
           </div>
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7a6b6e]">
-            <Globe2 className="h-3.5 w-3.5 text-[#9b7d54]" />
-            <span>Select a Regional Hub</span>
-          </div>
-        </div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {CORRIDORS.map((c) => {
-            const active = c.id === activeCorridor;
-            return (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setActiveCorridor(c.id)}
-                className={`border px-5 py-3 text-left transition-colors ${
-                  active
-                    ? "border-[#1d1517] bg-[#1d1517] text-[#fdfbf8]"
-                    : "border-[#e4dbd0] bg-white text-[#1d1517] hover:border-[#1d1517]"
-                }`}
-              >
-                <p className="font-serif text-xl leading-none">{c.city}</p>
-                <p
-                  className={`mt-1 font-mono text-[9px] uppercase tracking-[0.16em] ${
-                    active ? "text-[#c5a87c]" : "text-[#7a6b6e]"
-                  }`}
-                >
-                  {c.region}
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Custom Interactive SVG Flight Corridor Map */}
+            <div className="border border-[#dfd4c6] bg-[#140d10] p-6 text-white lg:col-span-7">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#c8a97e]">
+                <span>Active Operating Corridors</span>
+                <span>UK · GCC · PK · SEA</span>
+              </div>
+
+              <div className="relative mt-4 aspect-[16/10] w-full border border-white/10 bg-[#0e090b]">
+                <svg viewBox="0 0 100 72" className="h-full w-full">
+                  {[18, 36, 54].map((y) => (
+                    <line
+                      key={y}
+                      x1="0"
+                      y1={y}
+                      x2="100"
+                      y2={y}
+                      stroke="rgba(200,169,126,0.08)"
+                      strokeWidth="0.25"
+                    />
+                  ))}
+                  {/* Stylized Couture Route Arcs */}
+                  <path
+                    d="M 22 30 Q 35 20 49 48"
+                    fill="none"
+                    stroke="#c8a97e"
+                    strokeWidth="0.45"
+                    strokeDasharray="1.6 1.2"
+                  />
+                  <path
+                    d="M 49 48 Q 57 38 64 44"
+                    fill="none"
+                    stroke="#c8a97e"
+                    strokeWidth="0.45"
+                    strokeDasharray="1.6 1.2"
+                  />
+                  <path
+                    d="M 64 44 Q 76 46 82 66"
+                    fill="none"
+                    stroke="#c8a97e"
+                    strokeWidth="0.45"
+                    strokeDasharray="1.6 1.2"
+                  />
+                  <path
+                    d="M 22 30 Q 55 12 82 66"
+                    fill="none"
+                    stroke="rgba(200,169,126,0.25)"
+                    strokeWidth="0.3"
+                  />
+                </svg>
+
+                {PASSPORT_CITIES.map((c) => {
+                  const selected = c.id === activeCity.id;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setActiveCity(c)}
+                      style={{ left: `${c.x}%`, top: `${c.y}%` }}
+                      className="group absolute -translate-x-1/2 -translate-y-1/2 text-left"
+                    >
+                      <span
+                        className={`block h-3.5 w-3.5 rounded-full border-2 transition-transform ${
+                          selected
+                            ? "scale-125 border-white bg-[#c8a97e]"
+                            : "border-[#c8a97e] bg-[#0e090b] group-hover:scale-125"
+                        }`}
+                      />
+                      <span
+                        className={`mt-1.5 block whitespace-nowrap border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] ${
+                          selected
+                            ? "border-[#c8a97e] bg-[#c8a97e] font-semibold text-[#0e090b]"
+                            : "border-white/20 bg-[#0e090b]/90 text-[#e5ddd5]"
+                        }`}
+                      >
+                        {c.city}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {PASSPORT_CITIES.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setActiveCity(c)}
+                    className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                      c.id === activeCity.id
+                        ? "border-[#c8a97e] bg-[#c8a97e] font-semibold text-[#0e090b]"
+                        : "border-white/15 text-[#bfb4b8] hover:border-white/40 hover:text-white"
+                    }`}
+                  >
+                    {c.code}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Active City Dossier */}
+            <div className="flex flex-col justify-between border border-[#dfd4c6] bg-white p-7 sm:p-9 lg:col-span-5">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8d6b42]">
+                  {activeCity.code} · {activeCity.era}
                 </p>
-              </button>
-            );
-          })}
-        </div>
+                <h3 className="mt-2 font-serif text-3xl text-[#1a1215]">{activeCity.headline}</h3>
+                <p className="mt-4 text-sm leading-relaxed text-[#4f4346]">{activeCity.story}</p>
+              </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-8 border border-[#e4dbd0] bg-white p-7 sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9b7d54]">
-              {corridor.city} · {corridor.region}
-            </p>
-            <h3 className="mt-2 font-serif text-3xl text-[#1d1517] sm:text-4xl">
-              {corridor.role}
-            </h3>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#4f4346]">{corridor.detail}</p>
-          </div>
-          <div className="border-t border-[#eee7de] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7a6b6e]">
-              Key Institutions &amp; Milestones
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {corridor.institutions.map((inst) => (
-                <span
-                  key={inst}
-                  className="border border-[#e4dbd0] bg-[#fdfbf8] px-3 py-1.5 text-xs font-medium text-[#1d1517]"
-                >
-                  {inst}
-                </span>
-              ))}
+              <div className="mt-7 border-t border-[#ece3d8] pt-5">
+                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#7a6b6e]">
+                  Verified Institutions
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {activeCity.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-[#e3d9cc] bg-[#faf6f0] px-2.5 py-1 text-xs font-medium text-[#1a1215]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Complete Career Record */}
-      <section id="record" className="border-y border-[#e8e1d8] bg-white py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9b7d54]">
-            Institutional Background
-          </p>
-          <h2 className="mt-2 font-serif text-4xl text-[#1d1517] sm:text-5xl">
-            Law, Banking, Retail &amp; Venture Capital
-          </h2>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {TRACK_RECORD.map((item) => (
-              <article
-                key={item.title}
-                className="border border-[#e8e1d8] bg-[#fdfbf8] p-7 transition-colors hover:border-[#9b7d54]"
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9b7d54]">
-                  {item.period}
-                </p>
-                <h3 className="mt-2 font-serif text-3xl text-[#1d1517]">{item.title}</h3>
-                <p className="mt-3 text-xs leading-relaxed text-[#4f4346]">{item.summary}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 border-t border-[#e8e1d8] pt-8 sm:grid-cols-3">
+          {/* 3-Pillar Edge Strip */}
+          <div className="mt-10 grid grid-cols-1 gap-5 border-t border-[#e3d9cc] pt-8 md:grid-cols-3">
             {[
               {
                 icon: Scale,
-                title: "Legal & Governance Rigor",
-                desc: "UK Bar training applied to cap tables, cross-border M&A, and investor-ready corporate structure.",
-              },
-              {
-                icon: Compass,
-                title: "Global Distribution Access",
-                desc: "Bridging South Asian and MENA founders directly to buyers, capital, and partners across London, Dubai, and Singapore.",
+                title: "Barrister & Banking Discipline",
+                body: "UK Bar rigor and Morgan Stanley deal execution applied to cap tables, M&A, and founder governance.",
               },
               {
                 icon: Award,
-                title: "Consumer & Brand Depth",
-                desc: "Firsthand experience taking a fashion-tech marketplace from zero to an international strategic acquisition.",
+                title: "Exited Fashion-Tech Operator",
+                body: "Lived the full founder cycle—scaling lean operations across Asia and exiting globally in 2018.",
               },
-            ].map((p) => (
-              <div key={p.title} className="flex items-start gap-3">
-                <p.icon className="mt-0.5 h-4 w-4 shrink-0 text-[#9b7d54]" />
+              {
+                icon: Globe2,
+                title: "Cross-Border Market Access",
+                body: "Bridging emerging-market founders directly to investors and retail corridors in London, GCC, and Asia.",
+              },
+            ].map((item) => (
+              <div key={item.title} className="flex items-start gap-3">
+                <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-[#8d6b42]" />
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1d1517]">
-                    {p.title}
+                  <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1a1215]">
+                    {item.title}
                   </h4>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5e5255]">{p.desc}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5c4f53]">{item.body}</p>
                 </div>
               </div>
             ))}
@@ -401,132 +652,99 @@ export function RomannaProfileClient() {
         </div>
       </section>
 
-      {/* Private Inquiry & LinkedIn Brief Desk */}
-      <section id="connect" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      {/* PRIVATE ADVISORY & LINKEDIN SALON */}
+      <section id="salon" className="border-t border-white/10 bg-[#0e090b] py-20 text-[#faf6f0]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9b7d54]">
-              Advisory &amp; Founder Introductions
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c8a97e]">
+              04 · Advisory &amp; Founder Salon
             </p>
-            <h2 className="mt-2 font-serif text-4xl text-[#1d1517]">
-              Connect With Romanna Dada
+            <h2 className="mt-2 font-serif text-4xl text-white sm:text-5xl">
+              Connect With Romanna
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#4f4346]">
-              Romanna manages venture, speaking, and advisory correspondence primarily through her
-              verified LinkedIn profile and Flyfwd Ventures network.
+            <p className="mt-4 text-sm leading-relaxed text-[#bfb4b8]">
+              Romanna manages venture, speaking, and board introductions via her verified LinkedIn
+              profile and Flyfwd Ventures network.
             </p>
-
-            <div className="mt-7 space-y-3 border-t border-[#e8e1d8] pt-6 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-mono uppercase tracking-[0.14em] text-[#7a6b6e]">
-                  Primary Channel
-                </span>
-                <a
-                  href="https://www.linkedin.com/in/romannadada"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#1d1517] underline decoration-[#9b7d54] underline-offset-4"
-                >
-                  linkedin.com/in/romannadada
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono uppercase tracking-[0.14em] text-[#7a6b6e]">
-                  Venture Practice
-                </span>
-                <span className="text-[#1d1517]">Flyfwd Ventures</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono uppercase tracking-[0.14em] text-[#7a6b6e]">
-                  Primary Hubs
-                </span>
-                <span className="text-[#1d1517]">London · Dubai · Singapore · Karachi</span>
-              </div>
+            <div className="mt-7 border-t border-white/12 pt-5">
+              <a
+                href="https://www.linkedin.com/in/romannadada"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-xs text-[#c8a97e] underline underline-offset-4 hover:text-white"
+              >
+                linkedin.com/in/romannadada
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
-          <div className="border border-[#e4dbd0] bg-white p-6 sm:p-8 lg:col-span-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7a6b6e]">
-              Prepare Concise LinkedIn / Advisory Note
+          <div className="border border-white/12 bg-[#160f12] p-6 sm:p-8 lg:col-span-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#c8a97e]">
+              Draft A Crisp LinkedIn Introduction
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2">
               {[
-                "Consumer / Fashion Venture",
-                "Cross-Border Tech Pitch",
-                "Speaking & Panel",
-                "Board & Advisory",
-              ].map((t) => (
+                "Global Consumer & Modest Luxury",
+                "Frontier Tech / Seed Pitch",
+                "Keynote & Global Panel",
+                "Board & Sovereign Advisory",
+              ].map((lens) => (
                 <button
-                  key={t}
+                  key={lens}
                   type="button"
-                  onClick={() => setPitchTopic(t)}
-                  className={`border px-3 py-1.5 text-[11px] font-medium transition-colors ${
-                    pitchTopic === t
-                      ? "border-[#1d1517] bg-[#1d1517] text-white"
-                      : "border-[#e4dbd0] bg-[#fdfbf8] text-[#5e5255] hover:border-[#1d1517]"
+                  onClick={() => setSelectedLens(lens)}
+                  className={`border px-3 py-1.5 text-[11px] transition-colors ${
+                    selectedLens === lens
+                      ? "border-[#c8a97e] bg-[#c8a97e] font-medium text-[#0e090b]"
+                      : "border-white/15 text-[#bfb4b8] hover:border-white/40"
                   }`}
                 >
-                  {t}
+                  {lens}
                 </button>
               ))}
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6e6063]">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  value={founderName}
-                  onChange={(e) => setFounderName(e.target.value)}
-                  placeholder="Full name"
-                  className="w-full border border-[#e4dbd0] bg-[#fdfbf8] px-3.5 py-2.5 text-xs outline-none focus:border-[#1d1517]"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6e6063]">
-                  Venture / Organization
-                </label>
-                <input
-                  type="text"
-                  value={companyName}
-                  onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder="Brand or company"
-                  className="w-full border border-[#e4dbd0] bg-[#fdfbf8] px-3.5 py-2.5 text-xs outline-none focus:border-[#1d1517]"
-                />
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6e6063]">
-                Executive Note
-              </label>
-              <textarea
-                rows={3}
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="Share your market, traction, and reason for connecting..."
-                className="w-full border border-[#e4dbd0] bg-[#fdfbf8] px-3.5 py-2.5 text-xs outline-none focus:border-[#1d1517]"
+              <input
+                type="text"
+                value={senderName}
+                onChange={(e) => setSenderName(e.target.value)}
+                placeholder="Your full name"
+                className="w-full border border-white/15 bg-[#0e090b] px-3.5 py-3 text-xs text-white outline-none focus:border-[#c8a97e]"
+              />
+              <input
+                type="text"
+                value={brandName}
+                onChange={(e) => setBrandName(e.target.value)}
+                placeholder="Brand or venture name"
+                className="w-full border border-white/15 bg-[#0e090b] px-3.5 py-3 text-xs text-white outline-none focus:border-[#c8a97e]"
               />
             </div>
+
+            <textarea
+              rows={3}
+              value={pitchNote}
+              onChange={(e) => setPitchNote(e.target.value)}
+              placeholder="2 concise lines on your market traction and global ambition..."
+              className="mt-4 w-full border border-white/15 bg-[#0e090b] px-3.5 py-3 text-xs text-white outline-none focus:border-[#c8a97e]"
+            />
 
             <div className="mt-5 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={handleCopyNote}
-                className="inline-flex flex-1 items-center justify-center gap-2 border border-[#1d1517] bg-white px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#1d1517] hover:bg-[#fdfbf8]"
+                onClick={handleCopy}
+                className="inline-flex flex-1 items-center justify-center gap-2 border border-[#c8a97e] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#c8a97e] hover:bg-[#c8a97e] hover:text-[#0e090b]"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#14532d]" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? "Note Copied" : "Copy Note"}
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? "Copied for LinkedIn" : "Copy Note"}
               </button>
               <a
                 href="https://www.linkedin.com/in/romannadada"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 bg-[#1d1517] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#fdfbf8] hover:opacity-90"
+                className="inline-flex flex-1 items-center justify-center gap-2 bg-[#c8a97e] px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#0e090b] hover:opacity-90"
               >
                 <Linkedin className="h-3.5 w-3.5" />
                 Open LinkedIn
@@ -536,13 +754,12 @@ export function RomannaProfileClient() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#e8e1d8] py-9">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 text-xs text-[#7a6b6e] sm:flex-row sm:items-center sm:px-8">
-          <p className="font-serif text-lg tracking-[0.04em] text-[#1d1517]">ROMANNA DADA</p>
-          <p className="text-[11px]">
-            Independent Executive Profile Concept · Prepared for review by Awais Soomro
-          </p>
+      <footer className="border-t border-white/10 bg-[#0e090b] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-5 text-xs text-[#8d7f84] sm:flex-row sm:items-center sm:px-8">
+          <span className="font-serif text-base tracking-[0.12em] text-white">ROMANNA DADA</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
+            Bespoke Executive Concept · Crafted by Awais Soomro
+          </span>
         </div>
       </footer>
     </div>

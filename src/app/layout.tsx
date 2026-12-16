@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Mono, DM_Sans } from "next/font/google";
+import { DM_Mono, Outfit, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  weight: ["400", "500", "600"],
+const playfair = Playfair_Display({
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-cormorant",
+  variable: "--font-playfair",
 });
 
-const dmSans = DM_Sans({
+const outfit = Outfit({
+  weight: ["300", "400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-outfit",
 });
 
 const dmMono = DM_Mono({
@@ -21,9 +22,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Romanna Dada — Investor, Barrister & Founder",
+  title: "ROMANNA DADA — Global Investor, Exited Founder & Barrister",
   description:
-    "Executive profile of Romanna Dada: UK-trained barrister, former Morgan Stanley investment banker, exited founder of Haute Élan, General Partner at Flyfwd Ventures, and founding investor on Shark Tank Pakistan.",
+    "London, Dubai, Kuala Lumpur, Karachi. UK-trained barrister, ex-Morgan Stanley banker, exited founder of Haute Élan (2018), GP at Flyfwd Ventures, Forbes-featured investor & Shark Tank Pakistan founding Shark.",
 };
 
 export default function RootLayout({
@@ -32,9 +33,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable} ${dmMono.variable}`}
+      className={`${playfair.variable} ${outfit.variable} ${dmMono.variable}`}
     >
-      <body className="font-sans antialiased selection:bg-[#1d1517] selection:text-[#fdfbf8]">
+      <body className="font-sans antialiased selection:bg-[#c8a97e] selection:text-[#0e090b]">
         {children}
       </body>
     </html>
