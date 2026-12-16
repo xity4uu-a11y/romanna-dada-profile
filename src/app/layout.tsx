@@ -1,41 +1,40 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  weight: ["400", "500", "600", "700"],
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
   style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-cormorant",
+  variable: "--font-display",
+  display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  weight: ["400", "500", "600", "700"],
+const inter = Inter({
+  weight: ["300", "400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-jakarta",
-});
-
-const ibmMono = IBM_Plex_Mono({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-ibm-mono",
+  variable: "--font-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ATELIER CORRIDOR OS — Global Modest Luxury & D2C Expansion Engine | Romanna Dada",
+  title: "Romanna Dada",
   description:
-    "Live cross-border luxury & frontier D2C expansion engine for London (GBP), Dubai (AED), Riyadh (SAR), and Kuala Lumpur (MYR). Real-time FX, UK DCTS tariff modeling, competitive positioning, and legal governance.",
+    "Romanna Dada — UK-trained barrister, three-time exited entrepreneur, founder of Haute Élan and London Modest Fashion Week, Head of Ventures, Partner at Flyfwd Ventures, and Shark Tank Pakistan investor.",
+  openGraph: {
+    title: "Romanna Dada",
+    description:
+      "Entrepreneur, venture investor, and UK-trained barrister across London, Dubai, Riyadh, and Karachi.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${ibmMono.variable}`}
-    >
-      <body className="font-sans antialiased selection:bg-[#140f12] selection:text-[#f7f4ee]">
+    <html lang="en" className={`${instrumentSerif.variable} ${inter.variable}`}>
+      <body className="bg-white font-sans text-[#111111] antialiased selection:bg-[#111111] selection:text-white">
         {children}
       </body>
     </html>

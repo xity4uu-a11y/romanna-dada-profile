@@ -1,6 +1,6 @@
 import React from "react";
-import { ExpansionEngineOS } from "@/components/ExpansionEngineOS";
+import { MonographSite } from "@/components/MonographSite";
 
 export default function HomePage() {
-  return <ExpansionEngineOS />;
+  return <MonographSite />;
 }

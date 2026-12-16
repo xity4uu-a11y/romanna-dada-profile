@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
 
 html {
@@ -11,71 +10,15 @@ html {
 }
 
 body {
-  background-color: #f7f4ee;
-  color: #140f12;
+  background-color: #ffffff;
+  color: #111111;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* Custom subtle range slider styling */
-input[type="range"].atelier-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.2);
-  outline: none;
-}
-
-input[type="range"].atelier-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 13px;
-  height: 13px;
-  border-radius: 9999px;
-  background: #c8a97e;
-  border: 2px solid #140f12;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-input[type="range"].atelier-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-}
-
-input[type="range"].atelier-slider-light {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 2px;
-  background: #d8cfc3;
-  outline: none;
-}
-
-input[type="range"].atelier-slider-light::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: #140f12;
-  border: 2px solid #f7f4ee;
-  cursor: pointer;
-}
-
-@media print {
-  body {
-    background: #ffffff !important;
-    color: #111111 !important;
-  }
-  .no-print {
-    display: none !important;
-  }
-  .print-only-full {
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    max-width: 100% !important;
-  }
+::selection {
+  background: #111111;
+  color: #ffffff;
 }
