@@ -310,12 +310,12 @@ export function MonographSite() {
                       {entry.organization}
                     </span>
 
-                    <span className="col-span-10 col-start-1 text-[14px] text-[#454542] sm:col-span-3 sm:col-start-auto lg:col-span-4">
+                    <span className="col-span-10 col-start-1 text-[14px] text-[#454542] sm:col-span-3 sm:col-start-auto lg:col-span-3">
                       {entry.role}
                     </span>
 
-                    <span className="hidden text-right text-[13px] text-[#757572] lg:col-span-1 lg:block">
-                      {entry.location.split(" · ")[0]}
+                    <span className="hidden whitespace-nowrap text-right text-[13px] text-[#757572] lg:col-span-2 lg:block">
+                      {entry.location.split(" · ")[0].split(", ").pop()}
                     </span>
 
                     <span

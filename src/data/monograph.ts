@@ -89,8 +89,8 @@ export const CAREER_LEDGER: CareerEntry[] = [
   {
     id: "banking-bar",
     period: "Earlier",
-    organization: "Morgan Stanley · ADCB · QIB (UK) · QVC",
-    role: "Institutional Finance & UK Bar Training",
+    organization: "Morgan Stanley · ADCB · QIB",
+    role: "Investment Banking, Venture Finance & UK Bar",
     location: "London · Abu Dhabi · Doha",
     summary:
       "Trained as a barrister in London before working across global investment banking and venture finance at Morgan Stanley, Abu Dhabi Commercial Bank, QIB (UK), and Qatar Venture Capital—having built a personal investment portfolio by age 21 and advised family conglomerates on private real estate and hospitality assets.",
