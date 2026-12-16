@@ -675,11 +675,17 @@ Institutional Legal Readiness: ${governanceScore}%`;
                         </div>
                       </div>
 
-                      <div className="mt-2.5 flex items-center justify-between font-mono text-[9px] text-[#6d6266]">
-                        <span>
-                          Duty: {r.effectiveDutyPct === 0 ? "0% DCTS ✓" : `${r.effectiveDutyPct}%`}
+                      <div className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[9px] text-[#6d6266]">
+                        <span
+                          className={`whitespace-nowrap ${
+                            r.effectiveDutyPct === 0 ? "font-semibold text-[#115e3c]" : ""
+                          }`}
+                        >
+                          {r.effectiveDutyPct === 0 ? "0% DCTS ✓" : `Duty ${r.effectiveDutyPct}%`}
                         </span>
-                        <span>{r.corridor.shippingDays}</span>
+                        <span className="truncate whitespace-nowrap text-right">
+                          {r.corridor.shippingDays.replace(" Days", "d")}
+                        </span>
                       </div>
                     </button>
                   );

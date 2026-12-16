@@ -380,19 +380,19 @@ export function PositioningScatterPlot({
         {/* Sweet-Spot White Space Highlight (Contemporary Modest Luxury) */}
         <rect
           x={toX(140)}
-          y={toY(90)}
+          y={toY(92)}
           width={toX(340) - toX(140)}
-          height={toY(66) - toY(90)}
-          fill="rgba(163,133,89,0.10)"
+          height={toY(66) - toY(92)}
+          fill="rgba(163,133,89,0.09)"
           stroke="rgba(163,133,89,0.45)"
           strokeWidth="1"
           strokeDasharray="4 4"
         />
         <text
           x={toX(240)}
-          y={toY(87)}
+          y={toY(92) + 12}
           textAnchor="middle"
-          className="fill-[#8d6b42] font-mono text-[9px] uppercase tracking-widest"
+          className="fill-[#8d6b42] font-mono text-[8.5px] uppercase tracking-widest"
         >
           HIGH-MARGIN MODEST LUXURY WHITE SPACE
         </text>
@@ -463,6 +463,9 @@ export function PositioningScatterPlot({
           const cx = toX(comp.avgPriceUsd);
           const cy = toY(comp.craftIndex);
           const active = hovered === comp.name;
+          const placeBelow =
+            comp.name === "Reformation / Aje" || comp.name === "Zara" || comp.name === "Massimo Dutti";
+          const nearRightEdge = comp.avgPriceUsd >= 430;
           return (
             <g
               key={comp.name}
@@ -479,9 +482,9 @@ export function PositioningScatterPlot({
                 strokeWidth="1.5"
               />
               <text
-                x={cx}
-                y={cy - 9}
-                textAnchor="middle"
+                x={nearRightEdge ? cx - 6 : cx}
+                y={placeBelow ? cy + 16 : cy - 9}
+                textAnchor={nearRightEdge ? "end" : "middle"}
                 className={`font-sans text-[10px] ${
                   active ? "fill-[#140f12] font-semibold" : "fill-[#5c5358]"
                 }`}
@@ -493,25 +496,42 @@ export function PositioningScatterPlot({
         })}
 
         {/* Live User Brand Node */}
-        <g>
-          <circle cx={brandX} cy={brandY} r={14} fill="rgba(17,94,60,0.16)" />
-          <circle
-            cx={brandX}
-            cy={brandY}
-            r={7}
-            fill="#115e3c"
-            stroke="#f7f4ee"
-            strokeWidth="2.5"
-          />
-          <text
-            x={brandX}
-            y={brandY + 21}
-            textAnchor="middle"
-            className="fill-[#115e3c] font-mono text-[10px] font-semibold uppercase tracking-wider"
-          >
-            {brandName || "YOUR BRAND"} (${retailPriceUsd})
-          </text>
-        </g>
+        {(() => {
+          const labelText = `${(brandName || "YOUR BRAND").toUpperCase()} ($${retailPriceUsd})`;
+          const pillW = Math.max(108, labelText.length * 6.4 + 16);
+          const clampedPillX = Math.min(w - padR - pillW / 2, Math.max(padL + pillW / 2, brandX));
+          const placeLabelAbove = brandY > 64;
+          const pillY = placeLabelAbove ? brandY - 30 : brandY + 13;
+          return (
+            <g>
+              <circle cx={brandX} cy={brandY} r={14} fill="rgba(17,94,60,0.16)" />
+              <circle
+                cx={brandX}
+                cy={brandY}
+                r={7}
+                fill="#115e3c"
+                stroke="#f7f4ee"
+                strokeWidth="2.5"
+              />
+              <rect
+                x={clampedPillX - pillW / 2}
+                y={pillY}
+                width={pillW}
+                height={18}
+                rx={2}
+                fill="#115e3c"
+              />
+              <text
+                x={clampedPillX}
+                y={pillY + 12}
+                textAnchor="middle"
+                className="fill-[#f7f4ee] font-mono text-[9px] font-semibold uppercase tracking-wider"
+              >
+                {labelText}
+              </text>
+            </g>
+          );
+        })()}
       </svg>
 
       {hovered && (
